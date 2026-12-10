@@ -385,9 +385,9 @@ class Helper
 
                 // Set value
                 if (isset($dataType)) {
-                    $sheetObj->setCellValueExplicitByColumnAndRow($posCol, self::$_offsetRow, $value, $dataType);
+                    $sheetObj->setCellValueExplicit($colAlpha . self::$_offsetRow, $value, $dataType);
                 } else {
-                    $sheetObj->setCellValueByColumnAndRow($posCol, self::$_offsetRow, $value);
+                    $sheetObj->setCellValue($colAlpha . self::$_offsetRow, $value);
                 }
 
                 // Setting the column's width
@@ -447,7 +447,7 @@ class Helper
 
             } else {
 
-                $sheetObj->setCellValueByColumnAndRow($posCol, self::$_offsetRow, $cell);
+                $sheetObj->setCellValue(self::num2alpha($posCol) . self::$_offsetRow, $cell);
                 
                 $posCol++;
             }
@@ -580,7 +580,7 @@ class Helper
         // Fetch data from the sheet
         $data = [];
         for ($col = $startColumn + 1; $col <= $columns; ++$col) {
-            $cell = $worksheet->getCellByColumnAndRow($col, self::$_offsetRow);
+            $cell = $worksheet->getCell(self::num2alpha($col) . self::$_offsetRow);
             $value = $cell->getValue();
             // Timestamp option
             if ($options['timestamp'] && \PhpOffice\PhpSpreadsheet\Shared\Date::isDateTime($cell)) {
